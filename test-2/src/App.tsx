@@ -1,4 +1,4 @@
-import { About, Hero, Navbar } from "./components";
+import { About, Hero, Navbar, Pricing } from "./components";
 
 function App() {
   return (
@@ -6,6 +6,7 @@ function App() {
       <Navbar />
       <Hero />
       <About />
+      <Pricing />
     </>
   );
 }
