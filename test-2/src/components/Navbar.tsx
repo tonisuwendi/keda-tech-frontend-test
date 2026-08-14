@@ -5,7 +5,11 @@ const MENU_ITEMS = [
   { label: "Contact", href: "#contact" },
 ];
 
-export function Navbar() {
+interface NavbarProps {
+  onLoginClick?: () => void;
+}
+
+export function Navbar({ onLoginClick }: NavbarProps) {
   return (
     <header className="navbar">
       <div className="container navbar__content">
@@ -21,7 +25,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <button className="button button--outline">
+        <button className="button button--outline" onClick={onLoginClick}>
           Login
         </button>
       </div>
