@@ -1,5 +1,12 @@
+import { Hero, Navbar } from "./components";
+
 function App() {
-  return <h1>Halo Dunia</h1>;
+  return (
+    <>
+      <Navbar />
+      <Hero />
+    </>
+  );
 }
 
 export default App;
