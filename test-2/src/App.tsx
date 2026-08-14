@@ -1,4 +1,5 @@
-import { About, Hero, Navbar, Pricing } from "./components";
+import { Toaster } from "sonner";
+import { About, Contact, Hero, Navbar, Pricing } from "./components";
 
 function App() {
   return (
@@ -7,6 +8,8 @@ function App() {
       <Hero />
       <About />
       <Pricing />
+      <Contact />
+      <Toaster richColors position="top-right" />
     </>
   );
 }

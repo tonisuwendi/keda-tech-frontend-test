@@ -63,6 +63,11 @@ textarea {
   &__icon {
     width: 20px;
   }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
 }
 
 .section {
@@ -493,6 +498,136 @@ textarea {
   }
 }
 
+// Contact
+
+.contact {
+  background: $background;
+
+  &__content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 72px;
+  }
+
+  &__info {
+    img {
+      width: 100%;
+      max-width: 200px;
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: 40px;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    > p {
+      margin: 0;
+      color: $text-muted;
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 500px;
+    }
+  }
+
+  &__details {
+    display: grid;
+    gap: 14px;
+    margin-top: 28px;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: $text;
+      font-size: 15px;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: $primary;
+      }
+
+      svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        color: $primary;
+      }
+    }
+  }
+}
+
+.contact-form {
+  display: grid;
+  gap: 20px;
+  padding: 38px;
+  border: 1px solid $border;
+  border-radius: 12px;
+  background: $background-soft;
+  box-shadow: 0 14px 38px rgba(15, 23, 42, 0.06);
+}
+
+.form-field {
+  display: grid;
+  gap: 8px;
+
+  label {
+    color: $text;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    border: 1px solid $border;
+    border-radius: 4px;
+    outline: none;
+    background: $background;
+    color: $text;
+    font-size: 14px;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &::placeholder {
+      color: rgba($text, 0.5);
+    }
+
+    &:focus {
+      border-color: $primary;
+      box-shadow: 0 0 0 3px rgba($primary, 0.1);
+    }
+
+    &[aria-invalid='true'] {
+      border-color: #dc2626;
+
+      &:focus {
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+      }
+    }
+  }
+
+  input {
+    height: 48px;
+    padding: 0 16px;
+  }
+
+  textarea {
+    min-height: 120px;
+    padding: 16px;
+    resize: vertical;
+  }
+
+  &__error {
+    color: #dc2626;
+    font-size: 12px;
+  }
+}
+
 // Responsive
 
 @media (max-width: 900px) {
@@ -545,11 +680,22 @@ textarea {
       margin-top: 24px;
     }
   }
+
+  .contact {
+    &__content {
+      grid-template-columns: 1fr;
+      gap: 42px;
+    }
+
+    &__info {
+      max-width: 650px;
+    }
+  }
 }
 
 @media (max-width: $mobile) {
   .container {
-    width: min(calc(100% - 28px), $container-width);
+    width: min(calc(100% - 32px), $container-width);
   }
 
   .section {
@@ -617,6 +763,10 @@ textarea {
 
   .about__grid {
     grid-template-columns: 1fr;
+  }
+
+  .contact-form {
+    padding: 24px;
   }
 }
 
