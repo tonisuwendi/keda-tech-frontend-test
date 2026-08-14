@@ -628,6 +628,50 @@ textarea {
   }
 }
 
+// Footer
+
+.footer {
+  padding: 38px 0;
+  background: #111c2e;
+  color: #cbd5e1;
+
+  &__content {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 40px;
+  }
+
+  &__brand {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  &__copyright {
+    margin: 0;
+    color: #e2e8f0;
+    font-size: 13px;
+  }
+
+  &__links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+
+    a {
+      color: #94a3b8;
+      font-size: 12px;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: #fff;
+      }
+    }
+  }
+}
+
 // Responsive
 
 @media (max-width: 900px) {
@@ -689,6 +733,18 @@ textarea {
 
     &__info {
       max-width: 650px;
+    }
+  }
+
+  .footer {
+    &__content {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    &__links {
+      flex-wrap: wrap;
+      gap: 16px 22px;
     }
   }
 }
