@@ -1,10 +1,11 @@
-import { Hero, Navbar } from "./components";
+import { About, Hero, Navbar } from "./components";
 
 function App() {
   return (
     <>
       <Navbar />
       <Hero />
+      <About />
     </>
   );
 }
